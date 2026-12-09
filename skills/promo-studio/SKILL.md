@@ -103,6 +103,7 @@ description: 제품 사진, 로고, 영상 컨셉을 받아 15～60초 홍보 �
 | 음악 박자 분석 | `$PS/scripts/beats.py <곡>` | 없음 |
 | 클립 정리(자르기, 24fps, 입자, LUT) | `$PS/scripts/conform.py --project <프로젝트>` | 없음 |
 | Gemini 시청, 청취 검수 | `$PS/scripts/gemini_review.py <영상 또는 곡>` | 조금 |
+| 효과음 생성 (ElevenLabs, 필요할 때만) | `$PS/scripts/elevenlabs_sfx.py --prompt "..." --duration 2 --out <프로젝트>/06_편집/sfx/<이름>.mp3` | 1초 약 0.002달러 |
 
 ## 시작할 때
 

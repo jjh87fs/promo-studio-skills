@@ -56,7 +56,7 @@
 | `GEMINI_API_KEY` | Nano Banana 3 | Gemini Omni 1.2 Flash | Gemini 내레이션(TTS), 시청과 청취 검수 |
 | `OPENAI_API_KEY` | GPT Image 2.6 | | |
 | `FAL_KEY` | | Seedance, Kling 4 | |
-| `ELEVENLABS_API_KEY` (선택) | | | ElevenLabs 내레이션 |
+| `ELEVENLABS_API_KEY` (선택) | | | ElevenLabs 내레이션, 효과음 생성 |
 | 없음 (Codex만) | `$imagegen` (구독 사용량) | | |
 | Suno 로그인 | | | 음악 |
 
