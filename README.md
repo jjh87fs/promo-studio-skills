@@ -46,7 +46,7 @@
    - Codex: 작업 폴더에서 `npx skills add heygen-com/hyperframes`
 3. 프로그램: Python 3.9 이상, FFmpeg, Node.js 22.19 이상. 선택: `pip install pillow`(콘티 시트), `pip install librosa`(박자 분석), `pip install fal-client`
 4. 키: 작업 폴더의 `.env.example`을 `.env`로 복사하고 키를 넣는다. 키를 한 폴더에 모아 두었으면 `.env`에 `PROMO_SECRETS_DIR=<폴더>` 한 줄(그 안의 `*.env`를 모두 읽는다. `GOOGLE_API_KEY`는 `GEMINI_API_KEY`로 쓴다)
-5. 음악: Suno 연결 (`promo-music-suno` 스킬의 "연결")
+5. 음악: `install.py`가 Suno 연결(MCP)을 Claude Code와 Codex에 등록한다. 로그인은 처음 한 번 직접: Claude Code는 `/mcp` → suno → Authenticate, Codex는 `codex mcp login suno`. 등록하지 않으려면 `--no-suno`
 6. 점검: 에이전트에게 "준비 점검 돌려 줘"
 
 ## 모델과 키
@@ -79,5 +79,5 @@
 
 - 생성 스크립트 4개(gpt_image, nb3_image, omni_video, fal_video)는 이전 판에서 실제 API로 시험했다. 이번 판에서는 키 읽는 방법과 프로젝트 폴더 찾는 방법만 바꿨다.
 - `gemini_review.py`는 실제 제작 때 쓴 검수 스크립트를 일반화했다. 이번 판으로는 실제 호출을 하지 않았다.
-- Claude Code에서 Suno MCP(`https://api.suno.com/mcp`) 연결은 시험하지 않았다. Codex의 Suno 플러그인과 같은 주소다.
+- Suno MCP(`https://api.suno.com/mcp`) 등록은 Claude Code와 Codex 모두 확인했다("인증 필요" 상태까지). 로그인 뒤 실제 곡 생성은 시험하지 않았다.
 - 비공식 Suno 중계 API(sunoapi.org 등)는 넣지 않았다. Suno 공식 경로가 아니고 상업 이용 근거를 남기기 어렵다.

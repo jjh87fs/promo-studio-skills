@@ -22,7 +22,7 @@ python3 $PS/scripts/check_setup.py
 | `OPENAI_API_KEY` | platform.openai.com | GPT Image 2.6 |
 | `FAL_KEY` | fal.ai → Keys. 크레딧 충전 | Seedance, Kling |
 | 키 없음 (Codex만) | ChatGPT 유료 구독 | Codex 내장 이미지 생성 `$imagegen` |
-| Suno 로그인 | Suno 플러그인 연결 (promo-music-suno 스킬) | Suno 음악 |
+| Suno 로그인 | install.py가 연결을 등록. 로그인은 사용자가 한 번 (promo-music-suno 스킬의 "연결") | Suno 음악 |
 
 키를 채팅에 붙여 넣지 않게 안내한다. 사용자가 붙여 넣으면 새로 발급받아 파일에 넣으라고 하고 그 키는 쓰지 않는다.
 

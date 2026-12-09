@@ -9,12 +9,20 @@ Suno 공식 플러그인(suno-ai/suno-plugin 0.1.1, `make-a-song` 스킬)과 Sun
 
 ## 연결 (처음 한 번)
 
-| 환경 | 방법 |
-|---|---|
-| Codex | 플러그인 목록에서 Suno를 설치하고 Suno 계정으로 로그인 |
-| Claude Code | `claude mcp add --transport http suno https://api.suno.com/mcp` 실행 뒤, Claude Code 안에서 `/mcp`로 Suno 로그인. (Suno 플러그인의 MCP 주소를 그대로 쓴 것이다. Claude Code에서 아직 시험하지 않았다. 안 되면 수동 방식) |
+`install.py`가 Suno 연결(MCP 서버 `suno`, 주소 `https://api.suno.com/mcp`)을 Claude Code와 Codex에 등록해 둔다(`--no-suno`로 뺐다면 아래 "등록"을 직접). **로그인은 저절로 뜨지 않는다.** 사용자가 처음 한 번 해야 한다.
 
-로그인과 결제는 사용자가 직접 한다. 에이전트는 비밀번호를 받지 않는다.
+| 환경 | 등록 (install.py가 함) | 로그인 (사용자가 한 번) |
+|---|---|---|
+| Claude Code | `claude mcp add --transport http --scope user suno https://api.suno.com/mcp` | Claude Code 안에서 `/mcp` → suno → Authenticate → 브라우저에서 Suno 로그인과 승인 |
+| Codex | `codex mcp add suno --url https://api.suno.com/mcp` | 터미널에서 `codex mcp login suno` → 브라우저에서 승인. 또는 플러그인 목록의 Suno로 로그인 |
+
+**음악 단계를 시작할 때 먼저 확인한다.**
+1. Suno 도구(`account-usage` 등)가 보이면 `account-usage`를 불러 본다. 회원 정보가 오면 연결 끝.
+2. 도구가 아예 없으면: 등록이 안 됐거나 등록 뒤 다시 켜지 않은 것이다. 등록 명령을 안내하고, Claude Code나 Codex를 다시 켜 달라고 한다.
+3. 인증이 필요하다는 오류면: 위 표의 로그인 방법을 그대로 알려 주고, 끝나면 말해 달라고 한 뒤 기다린다.
+4. 사용자가 로그인을 원하지 않거나 계속 안 되면 아래 "수동 방식"으로 간다.
+
+Claude Code의 등록과 "인증 필요" 상태는 확인했다(2026-12-10). 로그인 뒤 실제 곡 생성은 아직 시험하지 않았다. 로그인과 결제는 사용자가 직접 한다. 에이전트는 비밀번호를 받지 않는다.
 
 ## 상업 이용 조건 (먼저 확인)
 
