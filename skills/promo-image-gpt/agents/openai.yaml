@@ -1,0 +1,6 @@
+interface:
+  display_name: "GPT Image 키프레임"
+  short_description: "GPT Image 2.6 프롬프트와 실행"
+  default_prompt: "이 키프레임을 GPT Image로 만들어 줘."
+policy:
+  allow_implicit_invocation: true

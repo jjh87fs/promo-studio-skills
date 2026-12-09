@@ -1,0 +1,6 @@
+interface:
+  display_name: "홍보 영상 만들기"
+  short_description: "인터뷰로 기획, 키프레임, 영상, 음악, 편집까지"
+  default_prompt: "제품 사진과 로고로 홍보 영상을 만들고 싶어. 필요한 걸 물어보고 단계마다 확인받으면서 진행해 줘."
+policy:
+  allow_implicit_invocation: true

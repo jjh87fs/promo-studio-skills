@@ -1,0 +1,6 @@
+interface:
+  display_name: "Suno 배경음악"
+  short_description: "광고 음악 시안 만들기와 받기"
+  default_prompt: "이 영상에 맞는 배경음악 시안을 Suno로 만들어 줘."
+policy:
+  allow_implicit_invocation: true
