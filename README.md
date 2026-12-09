@@ -28,7 +28,7 @@
 | 3 고정 블록 | 스타일, 캐릭터, 제품(잰 비율) 문단 | |
 | 4 키프레임 | 기준 이미지 → 키프레임 → 실물 대조 → 콘티 시트 | ③ 다시 만들 컷, 영상 진행 여부 |
 | 5 영상 | 모델별 프롬프트, 동시 생성, 프레임 검수, 다시 만들기 | ④ 다시 만들 컷, 음악 진행 여부 |
-| 6 음악 | Suno 시안 2방향 4곡, 박자 분석 | ⑤ 곡 선택 |
+| 6 소리 | 내레이션(있으면): 대본, 목소리 시안, 녹음, 길이에 맞춰 컷 조정. 음악: Suno 시안 2방향 4곡, 박자 분석 | ⑤ 곡과 목소리 선택 |
 | 7 편집 | 클립 정리(24fps, 입자, LUT) → HyperFrames 조립 → 검수 → 렌더 | ⑥ 수정할 시간(초), 최종 |
 
 진행 방식: **단계별**(①～⑥과 돈 드는 실행마다 멈춤) 또는 **자동**(①, ②, ⑤, ⑥에서만 멈춤).
@@ -53,9 +53,10 @@
 
 | 키 | 이미지 | 영상 | 기타 |
 |---|---|---|---|
-| `GEMINI_API_KEY` | Nano Banana 3 | Gemini Omni 1.2 Flash | Gemini 시청, 청취 검수 |
+| `GEMINI_API_KEY` | Nano Banana 3 | Gemini Omni 1.2 Flash | Gemini 내레이션(TTS), 시청과 청취 검수 |
 | `OPENAI_API_KEY` | GPT Image 2.6 | | |
 | `FAL_KEY` | | Seedance, Kling 4 | |
+| `ELEVENLABS_API_KEY` (선택) | | | ElevenLabs 내레이션 |
 | 없음 (Codex만) | `$imagegen` (구독 사용량) | | |
 | Suno 로그인 | | | 음악 |
 
@@ -68,7 +69,7 @@
   skills/                 스킬 7개 (설치할 때 복사되는 원본)
     promo-studio/
       SKILL.md, agents/openai.yaml
-      references/00-setup ～ 07-edit.md
+      references/00-setup ～ 07-edit.md (6단계는 06-narration, 06-music)
       scripts/            생성(gpt_image, nb3_image, omni_video, fal_video), 준비(check_setup, new_project),
                           검수(contact_sheet, clip_sheet, gemini_review), 음악(beats), 편집(conform)
   workspace-template/     작업 폴더 견본 (AGENTS.md, CLAUDE.md, .env.example)

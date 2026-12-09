@@ -43,7 +43,7 @@ PROJECT_TEMPLATE = {
         "text_on_screen": None, # 자막과 문구, 언어
         "ending": None,         # 마지막 화면 (로고, 문구, 연락처)
         "music": None,          # 음악 분위기, 보컬 여부
-        "sound": None,          # 효과음, 내레이션
+        "sound": None,          # 내레이션(넣을지, 엔진, 목소리, 말투), 효과음
         "must_have": None,
         "must_not": None,
     },

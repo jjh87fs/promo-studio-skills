@@ -35,7 +35,7 @@ def main():
 
     env_file = c.load_env()
     line(env_file is not None or bool(os.environ.get("PROMO_SECRETS_DIR")), ".env 파일", str(env_file) if env_file else "작업 폴더에 .env가 없습니다 (환경 변수로 키를 줬다면 무시)")
-    has = {n: bool(os.environ.get(n, "").strip()) for n in ("GEMINI_API_KEY", "FAL_KEY", "OPENAI_API_KEY")}
+    has = {n: bool(os.environ.get(n, "").strip()) for n in ("GEMINI_API_KEY", "FAL_KEY", "OPENAI_API_KEY", "ELEVENLABS_API_KEY")}
     for name, ok in has.items():
         print(f"[{'있음' if ok else '없음'}] {name}")
     line(has["GEMINI_API_KEY"] or has["FAL_KEY"], "영상용 키", "GEMINI_API_KEY 또는 FAL_KEY 중 하나는 필요합니다" if not (has["GEMINI_API_KEY"] or has["FAL_KEY"]) else "")

@@ -14,7 +14,7 @@
     {"name": "s1", "clip": "S1_a", "in": 0.2, "frames": 52},
     {"name": "s4", "clip": "S4_c", "in": 0.5, "frames": 72},
     {"name": "s7", "clip": "S7_a", "in": 0.0, "frames": 48, "speed": 1.4},
-    {"name": "s9", "clip": "S9_a", "in": 0.1, "frames": 84, "lut": "warm_fix.cube"}
+    {"name": "s9", "clip": "S9_a", "in": 0.1, "frames": 84, "lut": "warm_fix.cube", "audio": 0.7}
   ]
 }
 ```
@@ -37,7 +37,9 @@ python3 $PS/scripts/conform.py --project <프로젝트>
 - 1번 트랙: 화면 문구. 기획서의 시점에 맞춰 짧게 나타난다. 글꼴 파일은 `assets/`에 넣는다(한글은 필요한 글자만 뽑은 서브셋으로)
 - 마지막 화면: `01_소재`의 진짜 로고 파일(투명 PNG나 SVG) + 문구. 4단계 시안과 같은 위치와 크기
 - 2번 트랙: 음악 (`data-volume` 0.8 안팎, 끝 `data-fade-out`)
-- 3번 이후 트랙: 효과음. 클립에서 뽑은 소리나 따로 구한 소리. 음악보다 작게
+- 3번 트랙: 내레이션(있을 때). 줄마다 `<audio data-audio-group="voiceover">`로 넣고, 시작 시간은 narration.md의 시간. 음악에는 `data-fx-carve='{"enabled":true,"sources":["voiceover"],"strength":0.8}'`를 붙여 말할 때만 목소리 음역을 비켜 주게 한다(hyperframes-audio의 "Voiceover carve"). 그래도 말이 묻히면 말하는 동안 음악 볼륨을 0.3～0.4로 낮춘다(media-use의 mixing.md)
+- 자막을 말에 맞출 때: `audio_meta.json`의 단어 시간으로 hyperframes의 `captions.md` 방식대로 만든다. 단어를 고르게 나눠 배치하지 않는다
+- 4번 이후 트랙: 효과음. 영상 생성 때 함께 만든 소리를 쓰려면 edit.json의 그 컷에 `"audio": 음량(0～1)`을 넣는다. conform이 영상과 같은 구간, 같은 속도로 소리를 잘라 `<name>_snd.wav`와 `<audio>` 줄을 만든다(대사 컷도 같은 방법). 빠지거나 어색한 소리만 따로 구한다(media-use). 음악보다 작게. 내레이션과 겹치는 효과음은 줄인다
 
 ## 3. 미리보기와 검수
 
@@ -46,6 +48,7 @@ python3 $PS/scripts/conform.py --project <프로젝트>
 3. 점검:
    - 길이가 정확한가: `ffprobe`로 초와 프레임 수
    - 소리 크기: `ffmpeg -i final.mp4 -af ebur128 -f null -` 의 Integrated 값. SNS용은 -14 LUFS 안팎
+   - 내레이션: 말이 컷 경계에서 잘리지 않는지, 자막과 말의 시간이 맞는지 (자막이 뜨는 프레임과 단어 시간 비교)
    - 컷 경계: 경계 앞뒤 프레임을 뽑아 튀는 곳이 없는지
 4. Gemini 시청 검수(선택, 조금 비용):
    ```
@@ -58,7 +61,7 @@ python3 $PS/scripts/conform.py --project <프로젝트>
 보여 줄 것:
 - 완성본 경로, 크기(해상도, fps, 정확한 길이, 용량, 소리 크기)
 - 무엇을 했는지 다섯 줄 안으로 (영상, 편집, 문구, 색, 소리)
-- **직접 확인하실 점**: 소리(에이전트는 듣지 못함), Gemini 의견 중 반영한 것과 안 한 것, 남은 작은 문제와 시간(초)
+- **직접 확인하실 점**: 소리(에이전트는 듣지 못함. 특히 내레이션 발음과 음악과의 크기 균형), Gemini 의견 중 반영한 것과 안 한 것, 남은 작은 문제와 시간(초)
 
 묻는다: **"수정할 부분을 시간(초)으로 알려 주세요."** 고칠 것이 없으면 `07_완성/<영상이름>_<길이>초.mp4`로 확정하고 `gates`에 `"⑥"`을 적는다.
 

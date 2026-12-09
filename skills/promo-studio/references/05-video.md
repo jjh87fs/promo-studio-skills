@@ -24,10 +24,20 @@
   Art-house 65mm film, deadpan, quiet, real photographic motion, natural physics, fine grain.
   No morphing, no extra limbs, no new objects, no text, no people. Colours stay as in the frames.
   Audio: natural location sound only, no music, no speech.
+  (영상 소리를 효과음으로 쓸 컷은 들려야 할 소리를 구체적으로 쓴다: "Audio: soft clink of the mug on wood, wind in the birches. No music, no speech." 대사 컷은 아래 "영상 속 대사".)
   ```
 - 음악은 6단계에서 따로 넣는다. 클립에는 "no music". 효과음은 받아 두면 편집에서 쓸 수 있다.
 
 프롬프트는 `04_영상클립/prompts/S4.txt`로 저장한다.
+
+## 소리를 영상에서 바로 얻기
+
+Omni, Seedance, Kling은 영상과 함께 소리를 만든다. 이 소리를 버리지 않고 효과음이나 대사로 쓸 수 있다.
+
+- **효과음, 현장음:** 동작과 시간이 이미 맞아 있어 따로 구한 소리보다 자연스럽다. 프롬프트의 `Audio:` 줄에 들려야 할 소리를 적는다. 음악은 넣지 않는다(편집에서 음악을 따로 깔기 때문에 겹친다).
+- **영상 속 대사:** 화면 속 인물이나 캐릭터가 말하는 컷은 대사를 따옴표로 정확히 적는다. 예) `The cat looks at the camera and says in Korean, warmly: "따뜻한 겨울 보내세요."` Seedance는 대사를 `{ }`로 표기한다. 입 모양이 말과 맞는다는 장점이 있지만, 한국어 발음과 정확도는 모델마다 다르다. **본 생성 전에 대사 컷 하나를 시험으로 만들어** 받아쓰기(hyperframes의 transcribe)로 대사가 맞는지 보고, 사용자가 직접 듣고 정한다. 틀리면 그 컷은 소리를 버리고 TTS 내레이션(06-narration.md)으로 바꾼다.
+- Seedance에서 `--no-audio`를 쓰면 소리가 없다. 영상 소리를 쓸 컷에는 붙이지 않는다.
+- 클립 시트를 볼 때 소리도 확인 대상이다. 에이전트는 듣지 못하므로, 소리를 쓸 컷은 사용자에게 "S3 소리 들어 보세요"라고 따로 알린다.
 
 ## 3. 시험, 본 생성
 

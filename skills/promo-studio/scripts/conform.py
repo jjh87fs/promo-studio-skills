@@ -9,16 +9,18 @@
   "cuts": [
     {"name": "s1", "clip": "S1_a", "in": 0.2, "frames": 52},
     {"name": "s4", "clip": "S4_c", "in": 0.5, "frames": 72, "speed": 1.0},
-    {"name": "s9", "clip": "S9_a", "in": 0.1, "frames": 84, "lut": "warm_fix.cube"}
+    {"name": "s9", "clip": "S9_a", "in": 0.1, "frames": 84, "lut": "warm_fix.cube", "audio": 0.7}
   ]
 }
 - clip: 04_영상클립 안의 파일 이름(확장자 없이)
 - in: 클립에서 쓰기 시작할 초 / frames: 쓸 길이(프레임 수). 길이(초) = frames / fps
 - speed: 1.4면 1.4배 빠르게 (기본 1)
+- audio: 클립이 생성될 때 함께 만들어진 소리(효과음, 현장음, 대사)를 쓸 때 그 음량(0～1). 없거나 0이면 소리를 버린다.
+  같은 구간, 같은 속도로 잘라 <name>_snd.wav로 저장하고 HyperFrames에 붙일 <audio> 줄도 출력한다.
 
 예시:
   python conform.py --project <프로젝트>
-  -> <프로젝트>/06_편집/hf/assets/<name>.mp4 와, HyperFrames에 붙일 <video> 줄을 출력
+  -> <프로젝트>/06_편집/hf/assets/<name>.mp4 (audio가 있으면 <name>_snd.wav도) 와, HyperFrames에 붙일 줄을 출력
 """
 import argparse
 import json
@@ -58,9 +60,13 @@ def main():
 
     t = 0.0
     lines = []
+    snd_lines = []
     for cut in E["cuts"]:
         name, frames = cut["name"], int(cut["frames"])
         dur = frames / fps
+        vol = float(cut.get("audio") or 0)
+        if vol > 0:
+            snd_lines.append((name, t, dur, vol))
         if args.only and name not in args.only:
             lines.append((name, t, dur))
             t += dur
@@ -95,6 +101,8 @@ def main():
         if r.returncode != 0:
             c.die(f"{name} 정리 실패:\n{r.stderr[-1200:]}")
         print(f"{name}: {src.name} {cut.get('in', 0)}초부터 {frames}프레임({dur:.3f}초) -> {out.name}")
+        if vol > 0:
+            extract_audio(src, cut.get("in", 0), speed, dur, out_dir / f"{name}_snd.wav", name)
         lines.append((name, t, dur))
         t += dur
 
@@ -103,6 +111,40 @@ def main():
     for name, start, dur in lines:
         print(f'  <video id="v_{name}" class="clip" src="assets/{name}.mp4" data-start="{start:.4f}" '
               f'data-duration="{dur:.4f}" data-track-index="0" muted playsinline></video>')
+    if snd_lines:
+        print("클립 소리 (효과음 트랙. 내레이션이나 음악과 겹치면 음량을 낮춘다):")
+        for name, start, dur, vol in snd_lines:
+            print(f'  <audio id="a_{name}" src="assets/{name}_snd.wav" data-start="{start:.4f}" '
+                  f'data-duration="{dur:.4f}" data-track-index="4" data-volume="{vol:g}" '
+                  f'data-audio-group="sfx"></audio>')
+
+
+def has_audio(src):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries",
+                        "stream=index", "-of", "csv=p=0", str(src)], capture_output=True, text=True)
+    return bool(r.stdout.strip())
+
+
+def extract_audio(src, start, speed, dur, out, name):
+    """영상과 같은 구간, 같은 속도로 소리를 잘라 wav로 저장한다. 끝은 짧게 페이드해 딸깍 소리를 막는다."""
+    if not has_audio(src):
+        print(f"  {name}: 이 클립에는 소리가 없습니다. 소리 없이 생성했거나 모델이 소리를 만들지 않았습니다.")
+        return
+    af, sp = [], speed
+    while sp > 2.0:
+        af.append("atempo=2.0"); sp /= 2.0
+    while sp < 0.5:
+        af.append("atempo=0.5"); sp /= 0.5
+    if abs(sp - 1.0) > 1e-6:
+        af.append(f"atempo={sp:.6f}")
+    af += ["apad", f"atrim=0:{dur:.6f}", "afade=t=in:d=0.01", f"afade=t=out:st={max(dur - 0.03, 0):.6f}:d=0.03"]
+    cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(start), "-i", str(src), "-vn",
+           "-af", ",".join(af), "-ar", "48000", "-ac", "2", str(out)]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        print(f"  {name}: 소리 추출 실패 ({r.stderr.strip()[-300:]})")
+    else:
+        print(f"  {name}: 클립 소리 -> {out.name}")
 
 
 if __name__ == "__main__":

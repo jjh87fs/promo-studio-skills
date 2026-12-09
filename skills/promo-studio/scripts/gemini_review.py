@@ -28,7 +28,8 @@ COST_GUESS = {"video": 0.08, "audio": 0.03}  # 한 번 검수 추정(30초 영�
 
 DEFAULT_VIDEO_PROMPT = """You are a strict commercial post-production QC reviewer. Watch AND listen to the whole video.
 1. Visual defects with timestamps: morphing, extra or missing limbs, objects appearing or vanishing, product design changes, frozen motion, jump cuts, flicker, unwanted text.
-2. Audio defects with timestamps: clipping, abrupt cuts, music too loud over effects, sound out of sync, unwanted speech.
+2. Audio defects with timestamps: clipping, abrupt cuts, music too loud over effects or narration, sound out of sync, unwanted speech.
+   If there is narration: is every word clear, are names and numbers pronounced correctly, does the voice match the on-screen captions?
 3. Does the story read clearly from start to end? Say what a first-time viewer understands.
 4. Score 0-10: story, product clarity, motion quality, audio, overall.
 Answer in Korean. Be concise and concrete."""
