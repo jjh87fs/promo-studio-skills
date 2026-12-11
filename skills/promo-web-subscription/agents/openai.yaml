@@ -1,0 +1,6 @@
+interface:
+  display_name: "구독 계정 웹 생성"
+  short_description: "API 키 없이 Gemini, ChatGPT, Suno 웹에서 만들기 (직접 또는 브라우저 자동)"
+  default_prompt: "API 키 없이 내 구독 계정으로 웹에서 키프레임을 만들어 줘."
+policy:
+  allow_implicit_invocation: true

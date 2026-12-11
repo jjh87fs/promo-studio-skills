@@ -100,7 +100,7 @@ def main():
     def has_skill(name):
         return any((r / name / "SKILL.md").is_file() for r in roots)
 
-    for name in ["promo-image-gpt", "promo-image-nanobanana", "promo-video-omni", "promo-video-seedance", "promo-video-kling", "promo-music-suno"]:
+    for name in ["promo-image-gpt", "promo-image-nanobanana", "promo-video-omni", "promo-video-seedance", "promo-video-kling", "promo-music-suno", "promo-web-subscription"]:
         print(("[통과]" if has_skill(name) else "[확인 필요]") + f" {name} 스킬" + ("" if has_skill(name) else ": 없음. 스킬 세트를 install.py로 다시 설치하세요."))
     hf = has_skill("hyperframes-creative") or plugin_hf
     print(("[통과]" if hf else "[확인 필요]") + " HyperFrames 스킬(hyperframes-creative 포함): " + ("설치됨" if hf else "없음. 기획과 편집에 필요합니다. README의 설치 방법을 따르세요."))

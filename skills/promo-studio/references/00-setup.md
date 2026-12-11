@@ -18,10 +18,11 @@ python3 $PS/scripts/check_setup.py
 
 | 키 | 받는 곳 | 쓸 수 있는 것 |
 |---|---|---|
-| `GEMINI_API_KEY` | Google AI Studio. 결제 계정 연결 필요 | Nano Banana 3, Gemini Omni 1.2 Flash, Gemini 검수 |
+| `GEMINI_API_KEY` | Google AI Studio. 결제 계정 연결 필요 | Nano Banana 3, Gemini Omni 1.2 Flash, Gemini 내레이션. (Gemini 검수는 사용자가 요청할 때만) |
 | `OPENAI_API_KEY` | platform.openai.com | GPT Image 2.6 |
 | `FAL_KEY` | fal.ai → Keys. 크레딧 충전 | Seedance, Kling |
 | 키 없음 (Codex만) | ChatGPT 유료 구독 | Codex 내장 이미지 생성 `$imagegen` |
+| 키 없음 (웹) | Gemini, ChatGPT, Suno 등의 구독 계정 로그인 | 웹에서 이미지, 영상, 음악 생성 (promo-web-subscription) |
 | Suno 로그인 | install.py가 연결을 등록. 로그인은 사용자가 한 번 (promo-music-suno 스킬의 "연결") | Suno 음악 |
 
 키를 채팅에 붙여 넣지 않게 안내한다. 사용자가 붙여 넣으면 새로 발급받아 파일에 넣으라고 하고 그 키는 쓰지 않는다.
@@ -34,9 +35,20 @@ python3 $PS/scripts/new_project.py --root projects --name <영상이름> --asset
 ```
 받은 소재 파일은 `01_소재/`로 복사된다. 원본은 건드리지 않는다.
 
-## 4. 모델 고르기
+## 4. 모델과 생성 경로 고르기
 
-**준비 점검에서 쓸 수 있다고 나온 것만** 보기로 준다. 사용자가 이미 정했으면 묻지 않는다. "알아서"면 아래 추천을 쓴다.
+단계(이미지, 영상, 음악)마다 **모델**과 **생성 경로**를 함께 고른다. 생성 경로는 돈을 어디서 내느냐다.
+
+| 생성 경로 | 설명 | 조건 |
+|---|---|---|
+| API 키 | 스크립트가 만든다. 비용이 정확히 기록되고 4개 동시 생성이 된다 | 그 모델의 키 |
+| 구독 프로그램 | Codex의 `$imagegen` (이미지만, Codex에서만) | ChatGPT 구독 |
+| 웹 자동 | 에이전트가 브라우저를 조작해 Gemini, ChatGPT, Suno 등의 웹에서 만든다 | 브라우저 도구, 사용자가 그 사이트에 로그인 |
+| 웹 직접 | 에이전트가 컷별 요청서를 만들고 사용자가 웹에서 만든다. 받은 파일은 에이전트가 가져와 검수 | 사용자의 구독 계정 |
+
+키가 없어도 사용자가 구독 계정이 있다고 하면 웹 경로를 보기로 준다. 워터마크, 사용량 한도, 상업 이용 조건은 경로를 고를 때 한 줄로만 말하고, 사용자가 고르면 따른다. 웹 경로는 `promo-web-subscription` 스킬을 부른다. 고른 것을 `project.json`의 `routes`에 적는다.
+
+**준비 점검에서 쓸 수 있다고 나온 것만** 보기로 준다(웹 경로는 사용자가 말한 구독 계정 기준). 사용자가 이미 정했으면 묻지 않는다. "알아서"면 아래 추천을 쓴다.
 
 ### 이미지 (키프레임)
 
@@ -62,7 +74,7 @@ python3 $PS/scripts/new_project.py --root projects --name <영상이름> --asset
 | 방법 | 조건 |
 |---|---|
 | Suno 플러그인 (추천) | Suno 계정 연결. 상업 이용은 유료 회원이 다운로드한 곡 |
-| Suno 웹에서 사용자가 직접 | 플러그인이 없을 때. 에이전트가 입력 문구를 만들어 준다 |
+| Suno 웹 (자동 또는 직접) | 플러그인이 없거나 웹을 고를 때. promo-web-subscription 스킬 |
 | 갖고 있는 곡 | 사용자가 준 폴더나 파일. 사용 권리를 확인한다 |
 
 ## 5. 진행 방식

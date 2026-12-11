@@ -1,12 +1,15 @@
-"""Gemini에게 영상을 보고 듣게 해서 검수 의견을 받는다. 에이전트는 소리를 들을 수 없으므로
-소리 검수(음악 시안 비교, 효과음 크기, 끊김)와 전체 흐름 점검에 쓴다. GEMINI_API_KEY가 필요하다.
+"""Gemini에게 영상을 보고 듣게 해서 검수 의견을 받는다. GEMINI_API_KEY가 필요하다.
+
+**사용자가 이 대화에서 "Gemini로 검수해 줘"처럼 직접 요청했을 때만 쓴다.** 기획, 검수, 고르기 같은
+판단은 지금 대화하는 모델이 한다(promo-studio의 "판단은 외부 AI에 넘기지 않는다"). 에이전트가 스스로
+판단하기 어렵다고 이 스크립트를 부르지 않는다. 소리는 audio_check.py로 숫자와 그림을 만들어 직접 보고,
+들어야만 아는 것은 사용자에게 묻는다. 그래서 실행에는 --user-requested가 꼭 필요하다.
 
 --yes 없이 실행하면 예상 비용만 보여 준다.
 Gemini의 지적은 참고 의견이다. 화면 지적은 프레임을 직접 뽑아 확인한 뒤에만 고친다.
 
 예시:
-  python gemini_review.py <프로젝트>/07_완성/draft.mp4 --prompt-file <프로젝트>/06_편집/review_prompt.txt --yes
-  python gemini_review.py <프로젝트>/05_음악/곡A_1.mp3 <프로젝트>/05_음악/곡A_2.mp3 --prompt "..." --yes
+  python gemini_review.py <프로젝트>/07_완성/draft.mp4 --prompt-file <프로젝트>/06_편집/review_prompt.txt --user-requested --yes
 결과: 화면 출력 + <프로젝트>/06_편집/reviews/<파일이름>_review.md
 """
 import argparse
@@ -48,7 +51,13 @@ def main():
     ap.add_argument("--model", default=MODEL_DEFAULT)
     ap.add_argument("--fps", type=float, default=6, help="영상에서 1초에 볼 프레임 수")
     ap.add_argument("--yes", action="store_true")
+    ap.add_argument("--user-requested", action="store_true",
+                    help="사용자가 이 대화에서 Gemini 검수를 직접 요청했다 (이것 없이는 실행하지 않는다)")
     args = ap.parse_args()
+    if not args.user_requested:
+        c.die("Gemini 검수는 사용자가 직접 요청했을 때만 씁니다. 판단은 지금 대화하는 모델이 하세요.\n"
+              "소리는 audio_check.py, 화면은 clip_sheet.py로 직접 확인합니다. "
+              "사용자가 요청했다면 --user-requested를 붙이세요.")
 
     files = [Path(f) for f in args.files]
     for f in files:

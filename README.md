@@ -4,7 +4,7 @@
 
 실제 30초 광고를 만든 과정을 스킬로 옮겼다. 생성 스크립트와 모델별 프롬프트 문서는 이전 판에서 실제 API로 시험한 것을 고쳐 썼다.
 
-## 스킬 7개
+## 스킬 8개
 
 | 스킬 | 하는 일 |
 |---|---|
@@ -15,6 +15,7 @@
 | `promo-video-seedance` | Seedance 2.5 / 2.0 mini 영상 프롬프트와 실행 (fal) |
 | `promo-video-kling` | Kling 4 영상 프롬프트와 실행 (fal) |
 | `promo-music-suno` | Suno 음악 시안, 고르기, 상업 이용 기록 |
+| `promo-web-subscription` | 키 없이 구독 계정으로 웹에서 생성 (브라우저 자동 조작 또는 직접), 다운로드 가져오기 |
 
 **역할 나누기.** 이야기를 짜고 주어진 길이를 장면으로 채우고 빠진 값을 정하는 판단은 모델이 직접 한다. promo 스킬은 무엇을 정해야 하는지와 확인 기준을 주고, HyperFrames 스킬은 기획, 음악, 편집의 형식과 화면 기준을 준다.
 
@@ -53,12 +54,13 @@
 
 | 키 | 이미지 | 영상 | 기타 |
 |---|---|---|---|
-| `GEMINI_API_KEY` | Nano Banana 3 | Gemini Omni 1.2 Flash | Gemini 내레이션(TTS), 시청과 청취 검수 |
+| `GEMINI_API_KEY` | Nano Banana 3 | Gemini Omni 1.2 Flash | Gemini 내레이션(TTS). 시청, 청취 검수는 사용자가 요청할 때만 |
 | `OPENAI_API_KEY` | GPT Image 2.6 | | |
 | `FAL_KEY` | | Seedance, Kling 4 | |
 | `ELEVENLABS_API_KEY` (선택) | | | ElevenLabs 내레이션, 효과음 생성 |
 | 없음 (Codex만) | `$imagegen` (구독 사용량) | | |
 | Suno 로그인 | | | 음악 |
+| 키 없음: 구독 계정 웹 | Gemini 앱, ChatGPT | Gemini 앱 | Suno 웹 |
 
 ## 폴더
 
@@ -66,12 +68,12 @@
 07_영상제작 스킬세트/
   README.md
   install.py
-  skills/                 스킬 7개 (설치할 때 복사되는 원본)
+  skills/                 스킬 8개 (설치할 때 복사되는 원본)
     promo-studio/
       SKILL.md, agents/openai.yaml
       references/00-setup ～ 07-edit.md (6단계는 06-narration, 06-music)
       scripts/            생성(gpt_image, nb3_image, omni_video, fal_video), 준비(check_setup, new_project),
-                          검수(contact_sheet, clip_sheet, gemini_review), 음악(beats), 편집(conform)
+                          검수(contact_sheet, clip_sheet, audio_check, 요청 시 gemini_review), 음악(beats), 편집(conform)
   workspace-template/     작업 폴더 견본 (AGENTS.md, CLAUDE.md, .env.example)
 ```
 

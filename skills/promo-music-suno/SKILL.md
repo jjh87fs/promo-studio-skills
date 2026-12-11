@@ -75,6 +75,8 @@ No vocals.
 
 ## 수동 방식 (플러그인이 없거나 연결이 안 될 때)
 
+사용자가 Suno 웹에서 브라우저 자동 조작을 고르면 `promo-web-subscription` 스킬의 "웹 자동" 순서로 suno.com에서 만들고, 받은 곡은 `collect_downloads.py take --kind audio`로 가져온다. 아래는 사용자가 직접 만들 때다.
+
 1. 1번처럼 설명 문구를 만들어 준다. Suno 웹에서는 Custom 모드의 Style 칸에 장르, 악기, BPM, 분위기를 쉼표로(6～10개 묶음), Instrumental을 켠다.
 2. 사용자가 suno.com에서 만들고, 듣고, 다운로드 버튼으로 받는다. 화면 녹음이나 외부 다운로더는 약관 위반이다.
 3. 받은 파일을 `05_음악/`에 넣고 알려 주면, 에이전트가 박자를 분석하고(promo-studio의 `beats.py`) 기록을 남긴다.

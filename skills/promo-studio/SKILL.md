@@ -1,6 +1,6 @@
 ---
 name: promo-studio
-description: 제품 사진, 로고, 영상 컨셉을 받아 15～60초 홍보 영상을 인터뷰 방식으로 끝까지 만든다. 빠진 기본 정보(화면 비율, 길이, 채널, 문구 등)는 묻고 "알아서"라면 브리프 전체를 보고 직접 정한다. 처음에 기획 방식(완전히 맡기기, 스토리 제안받기, 내 스토리 넣기)을 묻는다. 맡기면 영상미, 재미, 음악까지 모두 채운 기획을 내놓고, 스토리를 주면 발전안을 만든다. 기획, 음악, 편집의 형식은 HyperFrames 스킬을 기반으로 한다. 키프레임(GPT Image 또는 Nano Banana 3), 영상(Gemini Omni, Seedance, Kling), 내레이션(Gemini TTS, ElevenLabs), 음악(Suno), HyperFrames 편집으로 이어 가며 단계마다 검토, 선택, 진행을 묻는다. "홍보 영상 만들어 줘", "광고 영상", "제품 영상", "릴스", "키프레임부터" 요청에 쓴다. 이미 있는 영상의 자막만 고칠 때는 쓰지 않는다.
+description: 제품 사진, 로고, 영상 컨셉을 받아 15～60초 홍보 영상을 인터뷰 방식으로 끝까지 만든다. 빠진 기본 정보(화면 비율, 길이, 채널, 문구 등)는 묻고 "알아서"라면 브리프 전체를 보고 직접 정한다. 처음에 기획 방식(완전히 맡기기, 스토리 제안받기, 내 스토리 넣기)을 묻는다. 맡기면 영상미, 재미, 음악까지 모두 채운 기획을 내놓고, 스토리를 주면 발전안을 만든다. 기획, 음악, 편집의 형식은 HyperFrames 스킬을 기반으로 한다. 키프레임(GPT Image 또는 Nano Banana 3), 영상(Gemini Omni, Seedance, Kling)을 API 키나 구독 계정 웹(브라우저 자동 조작 또는 직접)으로 만들고, 내레이션(Gemini TTS, ElevenLabs), 음악(Suno), HyperFrames 편집으로 이어 가며 단계마다 검토, 선택, 진행을 묻는다. "홍보 영상 만들어 줘", "광고 영상", "제품 영상", "릴스", "키프레임부터" 요청에 쓴다. 이미 있는 영상의 자막만 고칠 때는 쓰지 않는다.
 ---
 
 # 홍보 영상 만들기 (promo-studio)
@@ -13,12 +13,20 @@ description: 제품 사진, 로고, 영상 컨셉을 받아 15～60초 홍보 �
 | 키프레임 | `promo-image-gpt` 또는 `promo-image-nanobanana` (고른 것 하나) |
 | 영상 클립 | `promo-video-omni`, `promo-video-seedance`, `promo-video-kling` (고른 것, 컷마다 바꿀 수 있음) |
 | 음악 | `promo-music-suno` |
+| 키 없이 구독 계정으로 웹에서 생성 (이미지, 영상, 음악) | `promo-web-subscription` |
 | 내레이션(음성 생성, 단어 시간, 음악 줄이기) | `media-use`, `hyperframes-audio` |
 | 편집과 렌더 | `hyperframes` (+ `hyperframes-core`, `hyperframes-audio`) |
 
 스킬이 없으면 기억으로 대신하지 않는다. 빠진 스킬 이름을 알리고 README의 설치 방법을 안내한다.
 
 **판단은 모델이 직접 한다.** 스토리를 짜고, 주어진 길이를 장면으로 채우고, 빠진 값을 정하는 것은 다른 스킬에 맡기는 일이 아니라 이 대화를 하는 모델의 일이다. 이 스킬은 무엇을 채워야 하는지, 좋은 결과를 어떻게 확인하는지를 알려 준다. HyperFrames 스킬은 그 결과를 담는 형식(비트 구성, 자막, 음악 배치, 편집)과 화면 기준을 준다.
+
+**판단은 외부 AI에 넘기지 않는다.** 기획, 스토리, 프롬프트 쓰기, 키프레임과 클립 검수, 곡과 목소리 추천, 편집 판단, 완성본 검토는 **지금 이 대화를 하는 모델**이 한다(Claude Code면 그 Claude 모델, Codex면 그 Codex 모델). 외부 모델 API(Gemini, OpenAI, fal, ElevenLabs, Suno)는 **만드는 일**(이미지, 영상, 음성, 음악, 효과음 생성)에만 쓴다.
+- 다른 AI에게 "평가해 줘, 골라 줘, 기획해 줘, 프롬프트를 다듬어 줘, 이상한 곳을 찾아 줘"를 보내지 않는다. Gemini 키가 있어도 마찬가지다.
+- 직접 볼 수 없는 것은 측정해서 본다: 화면은 `clip_sheet.py`와 프레임 추출, 소리는 `audio_check.py`(크기, 피크, 무음, 파형과 주파수 그림), `beats.py`, 받아쓰기(hyperframes transcribe). 숫자와 그림을 보고 모델이 판단한다.
+- 들어야만 아는 것(목소리 느낌, 곡의 분위기, 음악과 말의 균형)은 사용자에게 듣고 정해 달라고 한다. 측정 결과를 함께 준다.
+- 사실을 돌려주는 도구는 써도 된다: 받아쓰기, 박자 분석, Suno의 `audio-analysis`처럼 값을 주는 것. 그 값을 보고 정하는 것은 모델이다.
+- 예외는 하나: 사용자가 이 대화에서 그 외부 AI의 검토를 **직접** 요청했을 때, 요청한 그 범위만. 이때도 지적은 프레임과 측정으로 확인한 뒤에만 고친다.
 
 ## 대화 방식: 인터뷰, 검토, 선택, 진행
 
@@ -67,7 +75,7 @@ description: 제품 사진, 로고, 영상 컨셉을 받아 15～60초 홍보 �
 3. **키 값은 보지도 출력하지도 않는다.** 키 파일을 열거나 내용을 출력하지 않는다. 키가 있는지는 `check_setup.py`로만 확인한다. 채팅에 키가 오면 새로 발급받으라고 안내하고 그 키는 쓰지 않는다.
 4. **사실과 창작을 나눈다.** 장면, 캐릭터, 분위기는 지어내도 된다. 화면에 나올 주장(효능, 숫자, 가격, 수상)은 사용자가 말한 것만 쓴다.
 5. **틀린 컷만 다시.** 통과한 컷은 건드리지 않는다. 같은 컷이 세 번 실패하면 멈추고 방향을 다시 정한다.
-6. **확인한 것과 추측을 나눈다.** 에이전트는 소리를 듣지 못한다. 음악, 목소리, 효과음은 사람이 듣고 정한다고 매번 말한다. Gemini 검수 의견은 참고이고, 화면 지적은 프레임을 뽑아 직접 확인한 뒤에만 고친다.
+6. **확인한 것과 추측을 나눈다.** 에이전트는 소리를 듣지 못한다. 음악, 목소리, 효과음은 사람이 듣고 정한다고 매번 말한다. 측정(audio_check.py)으로 본 것과 들어야 아는 것을 나눠 말한다.
 7. **버리지 않고 옮긴다.** 쓰지 않는 결과는 `_폐기/`로, 보정 전 원본은 `_원본/`으로 옮긴다. 덮어쓰지 않고 `_a`, `_b`로 이어 붙인다.
 8. **상업 이용 확인.** 음악은 상업 이용 조건(Suno 유료 회원이 다운로드한 곡 등)을 확인하고 기록한다. AI 생성물 표시 의무가 있는 채널이면 알린다.
 
@@ -96,13 +104,15 @@ description: 제품 사진, 로고, 영상 컨셉을 받아 15～60초 홍보 �
 | 새 프로젝트 | `$PS/scripts/new_project.py --root <위치> --name <이름> --asset <파일>...` | 없음 |
 | 이미지: GPT Image | `$PS/scripts/gpt_image.py` (promo-image-gpt 스킬 참고) | 있음 |
 | 이미지: Nano Banana 3 | `$PS/scripts/nb3_image.py` (promo-image-nanobanana 스킬 참고) | 있음 |
+| 웹 생성 결과 가져오기 | `$PS/scripts/collect_downloads.py mark/take --project <프로젝트>` (promo-web-subscription 스킬 참고) | 없음 (구독 사용량) |
 | 영상: Gemini Omni | `$PS/scripts/omni_video.py` (promo-video-omni 스킬 참고) | 있음 |
 | 영상: Seedance, Kling | `$PS/scripts/fal_video.py` (각 스킬 참고) | 있음 |
 | 콘티 시트 | `$PS/scripts/contact_sheet.py --project <프로젝트>` | 없음 |
 | 클립 검수 시트 | `$PS/scripts/clip_sheet.py <클립>... [--fps 6]` | 없음 |
 | 음악 박자 분석 | `$PS/scripts/beats.py <곡>` | 없음 |
 | 클립 정리(자르기, 24fps, 입자, LUT) | `$PS/scripts/conform.py --project <프로젝트>` | 없음 |
-| Gemini 시청, 청취 검수 | `$PS/scripts/gemini_review.py <영상 또는 곡>` | 조금 |
+| 소리 측정 (크기, 피크, 무음, 파형과 주파수 그림) | `$PS/scripts/audio_check.py <영상 또는 곡>...` | 없음 |
+| Gemini 시청, 청취 검수 (사용자가 직접 요청할 때만) | `$PS/scripts/gemini_review.py <파일> --user-requested` | 조금 |
 | 효과음 생성 (ElevenLabs, 필요할 때만) | `$PS/scripts/elevenlabs_sfx.py --prompt "..." --duration 2 --out <프로젝트>/06_편집/sfx/<이름>.mp3` | 1초 약 0.002달러 |
 
 ## 시작할 때

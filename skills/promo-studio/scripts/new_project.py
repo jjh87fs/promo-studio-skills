@@ -50,6 +50,7 @@ PROJECT_TEMPLATE = {
     "filled_by": {},            # 항목별 "user"(사용자가 줌) 또는 "model"(알아서: 모델이 정함)
     "story_mode": None,         # "F" 완전히 맡기기 / "A" 스토리 3안 제안 / "B" 사용자 스토리 → 발전안
     "models": {"image": None, "video": None, "music": None},
+    "routes": {"image": None, "video": None, "music": None},  # "api:<모델>" / "codex:imagegen" / "web-auto:<사이트>" / "web-manual:<사이트>" / "mcp:suno"
     "progress_mode": None,      # "단계별" 또는 "자동"
     "gates": {},                # 검토 지점마다 결정과 날짜
 }
